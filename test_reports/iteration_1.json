@@ -1,0 +1,52 @@
+{
+  "summary": "Frontend-only verification of the CoinSiglieri dark crypto intelligence landing page. All 9 sections render, every spec-required element (hero, marquee, product cards, featured Bybit, exchange rows, methodology, terminal, advertise, footer) is present and correct. Nav frosted/blur on scroll works. Score bars animate to correct widths. Brand zeros use the correct cyan/amber accents. No backend testing performed (UI-only build).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "ExchangeLogo: Clearbit DNS does not resolve in this preview env (ERR_NAME_NOT_RESOLVED for logo.clearbit.com). The onError fallback to initials divs works correctly (4 fallbacks rendered: BY, BN, KR, OK). Behavior is expected per spec.",
+    "Hero <h1> has 'All Signal.<br/>0 Guess.' — innerText comes back as 'All Signal.0 Guess.' (no space between line break and '0'). Cosmetic only; visual rendering is correct due to the <br/>.",
+    "Featured Bybit and PREPARE Signal Verdict cards both have 3px solid left-border (rust #e8703a and emerald #0dbe82 respectively) — matches the spec exception rule.",
+    "useReveal hook has missing dependency 'options' in useEffect deps array — currently OK because options is unused after first mount, but consider eslint-disable comment or destructuring.",
+    "AdvertiseCTA 'Get a media kit' and 'DM @coinsiglieri on Telegram' buttons are non-functional (no onClick / href). Acceptable for UI-only mockup but flag if production needs wiring."
+  ],
+  "verified_elements": {
+    "sections_visible": ["main-nav", "hero-section", "stats-ticker", "products-section", "exchange-directory", "score-methodology", "intelligence-terminal", "advertise-cta", "footer"],
+    "hero_pill": "LIVE \u00b7 EU MARKET INTELLIGENCE \u00b7 60+ EXCHANGES TRACKED",
+    "hero_zero_color": "rgb(24, 180, 212)",
+    "hero_ctas": ["Open Dashboard \u2192", "View Exchange Scores \u2192"],
+    "marquee_animating": true,
+    "product_c0insiglieri": "LIVE status, EU MARKET INTELLIGENCE tag, $699/month, Access Dashboard CTA",
+    "product_axon": "IN DEV status, AI AGENT EXECUTION PROTOCOL tag, NODE FREE \u00b7 LINK $99/MO \u00b7 FLUX $499/MO, Join Waitlist CTA",
+    "featured_bybit_border_left": "3px solid rgb(232, 112, 58)",
+    "exchange_rows_scores": {"binance": 88, "kraken": 84, "okx": 82},
+    "score_bar_widths_animated": ["94%","92%","84%","96%","90%","88%","80%","86%","80%","88%"],
+    "score_methodology_cards": ["Security 30%", "Proof of Reserves 25%", "Compliance 20%", "Liquidity 15%", "Track Record 10%", "Signal Layer"],
+    "terminal": ["LIVE RADAR ACTIVE", "PREPARE", "LIQUIDITY_INFLOW_V3", "ON_CHAIN_HEURISTICS", "VOLATILITY_SPIKE_X"],
+    "signal_verdict_border_left": "3px solid rgb(13, 190, 130)",
+    "advertise_chips_in_dom": ["Featured Placement", "Match Engine Priority", "Sponsored Article"],
+    "advertise_ctas": ["Get a media kit \u2192", "DM @coinsiglieri on Telegram"],
+    "footer_columns": ["PRODUCTS", "PLATFORM", "FOLLOW"],
+    "footer_tagline": "ALL SIGNAL. 0 GUESS.",
+    "footer_copyright": "\u00a9 2026 CoinSiglieri",
+    "nav_scrolled_class": "nav-bar scrolled",
+    "nav_scrolled_bg": "rgba(8, 11, 22, 0.88)",
+    "nav_scrolled_backdrop": "blur(12px)",
+    "logo_fallbacks_rendered": 4,
+    "console_errors_other_than_clearbit": 0
+  },
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (not requested)", "frontend": "100%"},
+  "test_credentials": "Not applicable - static UI page",
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Pure static landing page. No backend. Clearbit DNS does not resolve in preview env so all 4 exchange logos use the initials-fallback divs (this is the documented expected behavior). All spec requirements verified including the two spec-allowed 3px left-border exceptions (featured Bybit rust border and PREPARE signal verdict emerald border). Nav scroll frosting verified by computed style (backdrop blur(12px), bg rgba(8,11,22,0.88)).",
+  "rca of the issue": "No bugs found."
+}
